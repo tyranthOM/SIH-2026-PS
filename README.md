@@ -2,8 +2,8 @@
 
 Offline-first browser explorer indexing all 226 Smart India Hackathon 2026 problem statements by domain, category, and nodal ministry.
 
-- **Live Deployment:** https://sih-2026-ps-livid.vercel.app
-- **Interactive 60fps Intro:** https://sih-2026-ps-livid.vercel.app/intro
+- **Live Deployment:** https://sih-2026-ps-one.vercel.app
+- **Interactive 60fps Intro:** https://sih-2026-ps-one.vercel.app/intro
 
 ## Directory Structure
 
