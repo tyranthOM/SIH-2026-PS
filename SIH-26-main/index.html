@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>SIH 2026 Problem Statement Explorer</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <style>
+    :root { --bg:#0b0e14; --sf:#141a26; --ln:#263044; --ink:#f8fafc; --mut:#94a3b8; --blue:#4f8cff; --green:#22c55e; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { background:var(--bg); color:var(--ink); font-family:Inter,"Segoe UI",system-ui,sans-serif; line-height:1.5; }
+    .wrap { max-width:1120px; margin:0 auto; padding:24px 20px; }
+    header { display:flex; align-items:center; justify-content:space-between; padding-bottom:18px; border-bottom:1px solid var(--ln); }
+    .brand { display:flex; align-items:center; gap:12px; font-weight:700; font-size:20px; text-decoration:none; color:var(--ink); }
+    .brand img { width:32px; height:32px; }
+    .hero { display:grid; grid-template-columns:0.9fr 1.1fr; gap:28px; align-items:center; padding:34px 0; }
+    h1 { font-size:clamp(30px,3.8vw,46px); line-height:1.08; letter-spacing:-0.04em; margin-bottom:12px; }
+    h1 span { color:var(--blue); }
+    .sub { color:var(--mut); font-size:15px; margin-bottom:20px; }
+    .actions { display:flex; flex-wrap:wrap; gap:10px; }
+    .btn { display:inline-flex; align-items:center; gap:8px; padding:10px 16px; border-radius:6px; font-weight:600; font-size:14px; text-decoration:none; cursor:pointer; border:1px solid var(--ln); background:var(--sf); color:var(--ink); }
+    .btn.pri { background:var(--blue); color:#061124; border-color:var(--blue); }
+    .btn.demo { background:var(--green); color:#052110; border-color:var(--green); }
+    .stage { aspect-ratio:16/9; border-radius:8px; overflow:hidden; border:1px solid var(--ln); background:#06090f; }
+    .stage iframe, .stage video { width:100%; height:100%; border:0; display:block; }
+    footer { margin-top:36px; padding-top:18px; border-top:1px solid var(--ln); display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; font-size:12px; color:var(--mut); }
+    footer a { color:var(--mut); text-decoration:none; }
+    footer a:hover { color:var(--ink); text-decoration:underline; }
+    .stack { color:#64748b; font-family:monospace; }
+    @media(max-width:860px){ .hero{grid-template-columns:1fr;} }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="index.html"><img src="favicon.svg" alt="SIH 2026 Explorer logo"><span>SIH 2026 Explorer</span></a>
+    <a class="btn pri" href="sih2026_explorer.html">Open 226 Statements</a>
+  </header>
+
+  <section class="hero">
+    <div>
+      <h1>Search 226 SIH 2026 statements in <span>milliseconds</span>.</h1>
+      <p class="sub">Instant client-side search across domains, nodal ministries, and Software vs Hardware tracks with zero server roundtrips.</p>
+      <div class="actions">
+        <button type="button" class="btn demo" id="liveDemoBtn">▶ Live Demo</button>
+        <a class="btn pri" href="sih2026_explorer.html">Launch Explorer</a>
+        <a class="btn" href="intro.html" target="_blank" rel="noopener">60fps Opener</a>
+      </div>
+    </div>
+    <div class="stage">
+      <iframe id="introFrame" src="intro.html" title="SIH 2026 Explorer Live 3D Intro"></iframe>
+      <video id="demoVideo" src="promo.mp4" poster="film-poster.jpg" controls playsinline hidden></video>
+    </div>
+  </section>
+
+  <footer>
+    <div style="display:flex;gap:16px">
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms &amp; Conditions</a>
+    </div>
+    <span class="stack">HTML5 · CSS3 · Vanilla JS · Client-Side JSON Index</span>
+  </footer>
+</div>
+<script>
+const btn = document.getElementById("liveDemoBtn");
+const frame = document.getElementById("introFrame");
+const video = document.getElementById("demoVideo");
+btn.onclick = () => {
+  frame.hidden = true;
+  video.hidden = false;
+  video.muted = false;
+  video.volume = 1.0;
+  video.currentTime = 0;
+  video.play().catch(() => {});
+};
+video.onended = () => { video.hidden = true; frame.hidden = false; };
+</script>
+</body>
+</html>
